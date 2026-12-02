@@ -1,1 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI SLOP GENERATOR 9000</title>
 
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Comic Sans MS, cursive;
+}
+
+body{
+    background:linear-gradient(45deg,#ff00ff,#00ffff,#ffff00,#ff0000);
+    background-size:400% 400%;
+    animation:bg 5s infinite linear;
+    color:white;
+    text-align:center;
+    overflow-x:hidden;
+}
+
+@keyframes bg{
+    0%{background-position:0 0;}
+    100%{background-position:400% 400%;}
+}
+
+h1{
+    font-size:4rem;
+    text-shadow:5px 5px 0 black;
+    padding:20px;
+    animation:spin 8s linear infinite;
+}
+
+@keyframes spin{
+    0%{transform:rotate(-2deg);}
+    50%{transform:rotate(2deg);}
+    100%{transform:rotate(-2deg);}
+}
+
+.card{
+    background:rgba(0,0,0,.6);
+    margin:20px auto;
+    padding:20px;
+    border-radius:20px;
+    width:min(90%,800px);
+    box-shadow:0 0 50px yellow;
+}
+
+button{
+    padding:15px 30px;
+    border:none;
+    border-radius:20px;
+    cursor:pointer;
+    background:hotpink;
+    color:white;
+    font-size:1.2rem;
+    margin:10px;
+}
+
+button:hover{
+    transform:scale(1.1);
+}
+
+#meme{
+    font-size:2rem;
+    margin:20px;
+    min-height:100px;
+}
+
+.ai-image{
+    width:300px;
+    height:300px;
+    margin:20px auto;
+    border-radius:20px;
+    background-size:cover;
+    background-position:center;
+    box-shadow:0 0 30px cyan;
+}
+
+.marquee{
+    font-size:2rem;
+    background:black;
+    color:lime;
+    padding:10px;
+    margin:10px 0;
+}
+
+.counter{
+    font-size:3rem;
+    color:yellow;
+    text-shadow:3px 3px black;
+}
+</style>
+</head>
+<body>
+
+<div class="marquee">
+🚨 AI GENERATED CONTENT DETECTED 🚨 AI GENERATED CONTENT DETECTED 🚨
+</div>
+
+<h1>🤖 AI SLOP GENERATOR 9000 🤖</h1>
+
+<div class="card">
+
+<div class="counter" id="slopCount">0</div>
+<p>Pieces of Slop Generated</p>
+
+<div id="image" class="ai-image"></div>
+
+<div id="meme">
+Click the button to generate peak AI brainrot.
+</div>
+
+<button onclick="generateSlop()">
+GENERATE SLOP
+</button>
+
+<button onclick="autoMode()">
+INFINITE SLOP MODE
+</button>
+
+</div>
+
+<script>
+const memes = [
+"Scientists discover that drinking GPU coolant improves crypto profits by 9000%.",
+"Elon Musk reveals hamster-powered quantum AI toaster.",
+"BREAKING: Ancient Roman sigma male found frozen in ice.",
+"ChatGPT becomes CEO after outperforming interns in Minecraft.",
+"Doctors HATE this one weird neural network.",
+"Florida man creates trillion-dollar startup using only vibes.",
+"AI-generated cat achieves enlightenment after eating JPEGs.",
+"Sigma gorilla mindset creates passive income from bananas.",
+"Researchers confirm Skibidi Toilet controls the stock market.",
+"Grandma earns six figures selling AI-generated lasagna NFTs.",
+"Quantum raccoon launches successful tech podcast.",
+"Your aura is buffering. Upgrade to Premium Soul+."
+];
+
+const images = [
+"https://picsum.photos/seed/slop1/500",
+"https://picsum.photos/seed/slop2/500",
+"https://picsum.photos/seed/slop3/500",
+"https://picsum.photos/seed/slop4/500",
+"https://picsum.photos/seed/slop5/500"
+];
+
+let count = 0;
+let interval;
+
+function generateSlop() {
+    const meme =
+        memes[Math.floor(Math.random()*memes.length)];
+
+    const image =
+        images[Math.floor(Math.random()*images.length)];
+
+    document.getElementById("meme").innerHTML =
+        "🔥 " + meme + " 🔥";
+
+    document.getElementById("image").style.backgroundImage =
+        `url(${image})`;
+
+    count++;
+    document.getElementById("slopCount").textContent = count;
+
+    document.body.style.filter =
+        `hue-rotate(${Math.random()*360}deg)`;
+}
+
+function autoMode(){
+    clearInterval(interval);
+    interval = setInterval(generateSlop,300);
+}
+</script>
+
+</body>
+</html>
